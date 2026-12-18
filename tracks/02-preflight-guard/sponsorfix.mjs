@@ -93,24 +93,23 @@ function parseRpcError(error) {
   return raw.replace(/https?:\/\/\S+/g, '[rpc]').slice(0, 240);
 }
 
-async function main() {
+export async function diagnose(options = {}) {
   loadEnv(path.join(root, '.env'));
-  const fromArg = getArg('--from');
+  const fromArg = options.from;
   if (!fromArg) {
-    throw new Error('Usage: node tracks/02-preflight-guard/sponsorfix.mjs --from 0xSENDER [--run 1]');
+    throw new Error('A public sender address is required.');
   }
   const from = getAddress(fromArg);
-  const runArg = getArg('--run', '1');
-  const input = BigInt(runArg);
-  const to = getAddress(getArg('--to', config.contracts.referenceApp));
-  const sponsor = getAddress(getArg('--sponsor', process.env.PHAROS_CHALLENGE_SPONSOR || config.contracts.challengeSponsor));
-  const gasLimit = BigInt(getArg('--gas-limit', config.gas.fallbackGasLimit || '150000'));
-  const maxFeeGwei = BigInt(getArg('--max-fee-gwei', '10'));
-  const tipGwei = BigInt(getArg('--tip-gwei', '1'));
+  const input = BigInt(options.run ?? '1');
+  const to = getAddress(options.to ?? config.contracts.referenceApp);
+  const sponsor = getAddress(options.sponsor ?? process.env.PHAROS_CHALLENGE_SPONSOR ?? config.contracts.challengeSponsor);
+  const gasLimit = BigInt(options.gasLimit ?? config.gas.fallbackGasLimit ?? '150000');
+  const maxFeeGwei = BigInt(options.maxFeeGwei ?? '10');
+  const tipGwei = BigInt(options.tipGwei ?? '1');
   const maxFeePerGas = maxFeeGwei * 1_000_000_000n;
   const priorityFee = tipGwei * 1_000_000_000n;
-  const value = BigInt(getArg('--value-wei', '0'));
-  const data = getArg('--data', appIface.encodeFunctionData('run', [input]));
+  const value = BigInt(options.valueWei ?? '0');
+  const data = options.data ?? appIface.encodeFunctionData('run', [input]);
   const rpcUrl = process.env.PHAROS_RPC_URL || config.network.defaultRpcUrl;
   const provider = new JsonRpcProvider(rpcUrl, Number(config.network.chainId));
 
@@ -217,8 +216,25 @@ async function main() {
     };
   }
 
-  console.log(JSON.stringify(report, null, 2));
   await provider.destroy();
+  return report;
+}
+
+async function main() {
+  const from = getArg('--from');
+  if (!from) throw new Error('Usage: node tracks/02-preflight-guard/sponsorfix.mjs --from 0xSENDER [--run 1]');
+  const report = await diagnose({
+    from,
+    run: getArg('--run', '1'),
+    to: getArg('--to', config.contracts.referenceApp),
+    sponsor: getArg('--sponsor', process.env.PHAROS_CHALLENGE_SPONSOR || config.contracts.challengeSponsor),
+    gasLimit: getArg('--gas-limit', config.gas.fallbackGasLimit || '150000'),
+    maxFeeGwei: getArg('--max-fee-gwei', '10'),
+    tipGwei: getArg('--tip-gwei', '1'),
+    valueWei: getArg('--value-wei', '0'),
+    data: getArg('--data'),
+  });
+  console.log(JSON.stringify(report, null, 2));
 }
 
 const isDirectExecution = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);

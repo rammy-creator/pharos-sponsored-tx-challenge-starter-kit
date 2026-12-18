@@ -23,15 +23,19 @@ node tracks/02-preflight-guard/sponsorfix.mjs --from 0xYOUR_PUBLIC_ADDRESS --run
 
 `--from` takes a **public address**, never a private key. The JSON report includes the block, sponsor decision, quota reservation, app simulation, likely payer, and advice.
 
-## Try the web interface
+## Web interface and Vercel deployment
+
+For the local Codespaces demo, run:
 
 ```bash
 node tracks/02-preflight-guard/sponsorfix-web.mjs
 ```
 
-Open forwarded port **4173** in Codespaces. The interface offers example cases for an approved-but-reverting call and a sponsor budget decline. It is a local challenge demo—not a deployed public service.
+Open forwarded port **4173**. For the public Vercel demo, import this repository at its root. Vercel serves `index.html` and the read-only `api/diagnose.mjs` function; `vercel.json` includes the Atlantic config and sets a 30-second function limit.
 
-The UI has no wallet connection or transaction action. It accepts a public address and uses the read-only CLI for diagnosis. It does not expose private-key variables to the CLI subprocess.
+The web UI has no wallet connection or transaction action. It accepts a public address and calls the same exported read-only diagnosis function as the CLI. No private key is needed. The public API has a small in-memory per-instance request throttle for demo use; it is not a global production abuse-prevention service.
+
+Vercel can use the public RPC default from `config.atlantic.json`. If you configure a credentialed RPC endpoint, store it only as `PHAROS_RPC_URL` in Vercel Environment Variables; do not put it in Git or the browser. Never add private-key variables to Vercel.
 
 ## Verification
 

@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.900
+Gasless does not mean risk-free.
+
+2
+00:00:02.900 --> 00:00:07.500
+A sponsor can approve a transaction that the app still reverts.
+
+3
+00:00:07.500 --> 00:00:12.200
+SponsorFix checks both at the same block: sponsor policy and app behavior.
+
+4
+00:00:12.200 --> 00:00:19.500
+In case A, the sponsor approves, but run zero reverts. The sponsor can still reserve quota.
+
+5
+00:00:19.500 --> 00:00:26.200
+Run one is shown only as a counterfactual; it changes the call and may change intent.
+
+6
+00:00:26.200 --> 00:00:32.600
+In case C, the app simulation succeeds, but the sponsor declines for insufficient budget.
+
+7
+00:00:32.600 --> 00:00:34.800
+If included, the sender may pay.
+
+8
+00:00:34.800 --> 00:00:37.700
+B is the clean control: both checks pass.
+
+9
+00:00:37.700 --> 00:00:42.500
+SponsorFix gives you read-only context before you decide what to send.
+
+10
+00:00:42.500 --> 00:00:46.800
+No wallet. No signing. No broadcast. Pharos Atlantic.

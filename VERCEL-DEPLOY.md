@@ -18,10 +18,11 @@ This deploys the existing read-only Pharos Atlantic demo. It is not a wallet, an
 5. Open the preview URL and run all three example cases. Confirm the response says “No transaction was sent” and the API report has `broadcasted: false`.
 6. Only promote to Production after preview checks pass.
 
-## Verified locally before Vercel import
+## Verification
 
 - CLI syntax check passed; the existing six tests passed.
 - Static homepage returned HTTP 200.
 - API handler was tested read-only for A/run(0), C/run(1), and B/run(1); all returned HTTP 200 and `broadcasted: false` with the expected classifications.
+- The deployed public URL, https://sponsorfix.vercel.app/, was smoke-tested. A/run(0) returned sponsor approval with an app revert; C/run(1) returned `INSUFFICIENT_BUDGET` while the app simulation succeeded; B/run(1) returned approval and a successful simulation. All responses said `broadcasted: false`.
 
-The Vercel-hosted function itself still needs a real preview deployment and public-URL test; local emulation is not a substitute for that check.
+The API request throttle is an in-memory demo safeguard, not production-grade global abuse protection. Keep this deployment scoped to a testnet demo.

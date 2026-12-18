@@ -25,6 +25,9 @@ node tracks/02-preflight-guard/sponsorfix.mjs --from 0xYOUR_PUBLIC_ADDRESS --run
 
 ## Web interface and Vercel deployment
 
+**Live read-only demo:** https://sponsorfix.vercel.app/
+**Demo video:** https://sponsorfix.vercel.app/demo/SponsorFix-demo-final.mp4 · [Captions](https://sponsorfix.vercel.app/demo/SponsorFix-demo-captions.vtt)
+
 For the local Codespaces demo, run:
 
 ```bash
